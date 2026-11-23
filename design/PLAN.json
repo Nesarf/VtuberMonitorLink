@@ -1,0 +1,170 @@
+{
+  "title": "VtuberMonitorLink (VML): a local-web VTuber intelligence monitor - scrape, watch, merge and report, from one extract-and-run zip",
+  "sections": ["units", "plan"],
+  "goals": [
+    {
+      "id": "root",
+      "title": "What the whole repository is for: a local-web VTuber intelligence monitor that scrapes the sources you pick, watches exact pages and people, and produces dated reports from a portable zip.",
+      "scope": "project",
+      "status": "active",
+      "parent": null,
+      "after": [],
+      "source": "README.md",
+      "notes": "The root of the plan. Every goal below names the files it touches and the suite that judges it; a healthy plan reports an empty missing list.",
+      "touches": [
+        "README.md"
+      ],
+      "verifiedBy": [
+        "tools/project-map-test.mjs"
+      ]
+    },
+    {
+      "id": "static-gates",
+      "title": "Static gates: english-logic, integrity-check, sanitize, brand",
+      "scope": "task",
+      "status": "active",
+      "parent": "root",
+      "after": [],
+      "source": "docs/PROJECT-MAP.md",
+      "notes": "The invariants live here: everything English except the zh-CN README and UI strings; the undici dispatcher-generation rule; drive-letter hygiene in published text.",
+      "touches": [
+        "server/src",
+        "server/scripts",
+        "tools",
+        "docs",
+        ".github/workflows",
+        "README.md"
+      ],
+      "verifiedBy": [
+        "tools/english-logic.mjs",
+        "tools/integrity-check.mjs",
+        "server/scripts/sanitize-check.mjs",
+        "server/scripts/sanitize-history.mjs",
+        "tools/vml-brand.mjs"
+      ]
+    },
+    {
+      "id": "unit-suites",
+      "title": "Per-element quality suites, each with controls that can go red",
+      "scope": "task",
+      "status": "active",
+      "parent": "root",
+      "after": [],
+      "source": "docs/PROJECT-MAP.md",
+      "notes": "Roughly forty suites; the ones named here are the ones that found real bugs. npm run verify:fast chains them all.",
+      "touches": [
+        "tools",
+        "server/src",
+        "web/src",
+        "workers"
+      ],
+      "verifiedBy": [
+        "tools/search-test.mjs",
+        "tools/archive-day-test.mjs",
+        "tools/route-split-test.mjs",
+        "tools/socks-test.mjs",
+        "tools/remote-url-test.mjs",
+        "tools/config-durability-test.mjs",
+        "tools/config-secrets-test.mjs",
+        "tools/render-timeout-test.mjs",
+        "tools/vision-model-test.mjs",
+        "tools/project-map-test.mjs",
+        "tools/workers.mjs"
+      ]
+    },
+    {
+      "id": "verify-fast",
+      "title": "The fast gate: every static and unit check in one run, on CI at Node 22 and 24",
+      "scope": "release",
+      "status": "active",
+      "parent": "root",
+      "after": [
+        "static-gates",
+        "unit-suites"
+      ],
+      "source": "package.json",
+      "notes": "npm run verify:fast - about fifty-two steps. CI does not run the product traversals; those stay local.",
+      "touches": [
+        "package.json",
+        "server",
+        "web",
+        "tools",
+        "docs",
+        "workers"
+      ],
+      "verifiedBy": [
+        "tools/integrity-check.mjs",
+        "tools/english-logic.mjs",
+        "tools/project-map-test.mjs"
+      ]
+    },
+    {
+      "id": "product-traversal",
+      "title": "Drive the packaged product: 86 endpoints, 40 flows, 242 UI checks",
+      "scope": "release",
+      "status": "active",
+      "parent": "root",
+      "after": [
+        "verify-fast"
+      ],
+      "source": "docs/PROJECT-MAP.md",
+      "notes": "Local only: traverse-release, traverse-flows, traverse-ui walk the built package and drive a real browser.",
+      "touches": [
+        "tools/traverse-release.cjs",
+        "tools/traverse-flows.cjs",
+        "tools/traverse-ui.cjs",
+        "launcher"
+      ],
+      "verifiedBy": [
+        "tools/traverse-release.cjs",
+        "tools/traverse-flows.cjs",
+        "tools/traverse-ui.cjs"
+      ]
+    },
+    {
+      "id": "workers-conformance",
+      "title": "The multilingual worker layer: same contract, same corpus, diffed across implementations",
+      "scope": "capability",
+      "status": "active",
+      "parent": "root",
+      "after": [],
+      "source": "docs/WORKERS.md",
+      "notes": "workers/registry.json is the one source of truth. CI runs ubuntu and windows on every push; the macOS leg runs on dispatch and a daily schedule (BUGS #110).",
+      "touches": [
+        "workers",
+        "tools/workers.mjs",
+        "tools/workers-diff.mjs"
+      ],
+      "verifiedBy": [
+        "tools/workers.mjs",
+        "tools/workers-diff.mjs"
+      ]
+    },
+    {
+      "id": "build-release",
+      "title": "Build the extract-and-run zip and verify the packaged copy",
+      "scope": "release",
+      "status": "active",
+      "parent": "root",
+      "after": [
+        "verify-fast",
+        "product-traversal"
+      ],
+      "source": "docs/RELEASE.md",
+      "notes": "build:release produces the launcher layout; verify-release checks the package, verify-release-copy proves a release directory is this tree.",
+      "touches": [
+        "tools/build-portable.cjs",
+        "tools/make-zip.mjs",
+        "tools/verify-release.cjs",
+        "tools/verify-release-copy.mjs",
+        "launcher",
+        "server",
+        "web"
+      ],
+      "verifiedBy": [
+        "tools/verify-release.cjs",
+        "tools/verify-release-copy.mjs"
+      ]
+    }
+  ]
+}

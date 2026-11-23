@@ -5,7 +5,7 @@
 // UI rendering). It returns **deterministic** tags based on keywords in the URL, and does no real
 // recognition whatsoever.
 //
-//   node tools/mock-vision.cjs --port 43211 [--mode normal|prose|bad|flaky]
+//   node tools/mock-vision.cjs --port 45211 [--mode normal|prose|bad|flaky]
 //
 // Modes (used to verify how tolerant the parser is -- real models are often not well behaved):
 //   normal  a perfectly well-formed JSON
@@ -25,7 +25,7 @@ function arg(name, dflt) {
   return i >= 0 ? process.argv[i + 1] : dflt;
 }
 
-const PORT = Number(arg('port', 43211));
+const PORT = Number(arg('port', 45211));
 const MODE = arg('mode', 'normal');
 let calls = 0;
 

@@ -8,7 +8,7 @@
 // exercised offline. It also lets the user try the console without spending
 // tokens.
 //
-//   node tools/mock-llm.cjs [--port 43197]
+//   node tools/mock-llm.cjs [--port 45197]
 //
 // The completion it returns is deterministic and quotes the prompt back, so a
 // test can assert that watch results and collected items actually reached the
@@ -19,7 +19,7 @@
 const http = require('node:http');
 
 const args = process.argv.slice(2);
-let port = Number(process.env.MOCK_LLM_PORT || 43197);
+let port = Number(process.env.MOCK_LLM_PORT || 45197);
 for (let i = 0; i < args.length; i++) if (args[i] === '--port') port = Number(args[++i]) || port;
 
 const MODELS = ['mock-model', 'mock-reasoner'];

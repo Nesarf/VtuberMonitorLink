@@ -163,7 +163,7 @@ t('business errors are not treated as transport errors (a retry would not change
 });
 
 process.stdout.write('\nvision: end to end (local fake vision model)\n');
-const PORT = 43291;
+const PORT = 45291;
 const mock = spawn(process.execPath, [path.join(ROOT, 'tools', 'mock-vision.cjs'), '--port', String(PORT)], { stdio: 'ignore' });
 await sleep(900);
 
@@ -240,16 +240,16 @@ const runMode = async (mode, port) => {
 };
 
 await ta('prose mode (JSON wrapped in a paragraph) parses too', async () => {
-  const r = await runMode('prose', 43292);
+  const r = await runMode('prose', 45292);
   assert.equal(r.tagged, 1, JSON.stringify(r));
 });
 
 await ta('bad mode (not JSON at all) is recorded as failed, and flagged ok:false so it can be retried', async () => {
-  const r = await runMode('bad', 43293);
+  const r = await runMode('bad', 45293);
   assert.equal(r.tagged, 0);
   assert.equal(r.failed, 1, JSON.stringify(r));
   // It has to be looked up by this image's key — the cache file is shared, and taking "the first entry" picks up an entry left behind by another test (been there)
-  const cache = loadVisionCache(cfgFor(43293));
+  const cache = loadVisionCache(cfgFor(45293));
   const entry = cache[imageKey('https://example.com/bad-1.jpg')];
   assert.ok(entry, 'this image must have a record');
   assert.equal(entry.ok, false);
@@ -257,7 +257,7 @@ await ta('bad mode (not JSON at all) is recorded as failed, and flagged ok:false
 });
 
 await ta('flaky mode: a failure is not cached as a success', async () => {
-  const r = await runMode('flaky', 43294);
+  const r = await runMode('flaky', 45294);
   // the first request is a 500 -> it has to be failed
   assert.equal(r.tagged, 0, JSON.stringify(r));
   assert.equal(r.failed, 1);
@@ -266,10 +266,10 @@ await ta('flaky mode: a failure is not cached as a success', async () => {
 // A transport failure (connection cut) -> retry once; an HTTP 500 is a different category and is not retried.
 // This one runs on a real cut socket rather than a stub: the mock's `drop` mode destroys the first request outright.
 await ta('drop mode: a transport failure is retried once, and the retry is recorded honestly', async () => {
-  const m = spawn(process.execPath, [path.join(ROOT, 'tools', 'mock-vision.cjs'), '--port', String(43295), '--mode', 'drop'], { stdio: 'ignore' });
+  const m = spawn(process.execPath, [path.join(ROOT, 'tools', 'mock-vision.cjs'), '--port', String(45295), '--mode', 'drop'], { stdio: 'ignore' });
   await sleep(900);
   try {
-    const r = await tagItems(cfgFor(43295), { items: [{ id: 'd', title: 't', images: ['https://example.com/drop-1.jpg'] }] });
+    const r = await tagItems(cfgFor(45295), { items: [{ id: 'd', title: 't', images: ['https://example.com/drop-1.jpg'] }] });
     assert.equal(r.tagged, 1, 'the retry after the cut has to succeed: ' + JSON.stringify(r));
     assert.equal(r.retried, 1, 'the single retry has to be recorded honestly: ' + JSON.stringify(r));
     assert.equal(r.failed, 0);
@@ -279,10 +279,10 @@ await ta('drop mode: a transport failure is retried once, and the retry is recor
 });
 
 await ta('an HTTP failure is not retried (a retry would not change the outcome)', async () => {
-  const m = spawn(process.execPath, [path.join(ROOT, 'tools', 'mock-vision.cjs'), '--port', String(43296), '--mode', 'flaky'], { stdio: 'ignore' });
+  const m = spawn(process.execPath, [path.join(ROOT, 'tools', 'mock-vision.cjs'), '--port', String(45296), '--mode', 'flaky'], { stdio: 'ignore' });
   await sleep(900);
   try {
-    const r = await tagItems(cfgFor(43296), { items: [{ id: 'f', title: 't', images: ['https://example.com/500-1.jpg'] }] });
+    const r = await tagItems(cfgFor(45296), { items: [{ id: 'f', title: 't', images: ['https://example.com/500-1.jpg'] }] });
     assert.equal(r.failed, 1, JSON.stringify(r));
     assert.equal(r.retried, 0, 'a 500 must not be retried as a transport error: ' + JSON.stringify(r));
   } finally {
@@ -291,10 +291,10 @@ await ta('an HTTP failure is not retried (a retry would not change the outcome)'
 });
 
 await ta('a failure carries its reason (not just a number)', async () => {
-  const m = spawn(process.execPath, [path.join(ROOT, 'tools', 'mock-vision.cjs'), '--port', String(43297), '--mode', 'bad'], { stdio: 'ignore' });
+  const m = spawn(process.execPath, [path.join(ROOT, 'tools', 'mock-vision.cjs'), '--port', String(45297), '--mode', 'bad'], { stdio: 'ignore' });
   await sleep(900);
   try {
-    const r = await tagItems(cfgFor(43297), { items: [{ id: 'e', title: 't', images: ['https://example.com/reason-1.jpg'] }] });
+    const r = await tagItems(cfgFor(45297), { items: [{ id: 'e', title: 't', images: ['https://example.com/reason-1.jpg'] }] });
     assert.equal(r.failed, 1, JSON.stringify(r));
     assert.ok(Array.isArray(r.errors) && r.errors.length === 1, 'the failure reason has to be carried out: ' + JSON.stringify(r));
     assert.equal(r.errors[0].url, 'https://example.com/reason-1.jpg');

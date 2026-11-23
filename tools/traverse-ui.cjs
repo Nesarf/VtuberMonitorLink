@@ -6,8 +6,8 @@
 // and the export links. Fails on any console error, page error or failed API
 // call.
 //
-//   node tools/traverse-ui.cjs [--dir dist/VtuberMonitorLink] [--port 43198]
-//                              [--mock 43196] [--headed] [--keep]
+//   node tools/traverse-ui.cjs [--dir dist/VtuberMonitorLink] [--port 45198]
+//                              [--mock 45196] [--headed] [--keep]
 //
 // Requires `playwright` in the repo's node_modules and one usable engine.
 //
@@ -34,7 +34,7 @@ const { resolveLaunch, launchCandidates } = require('./launch-target.cjs');
 const ROOT = path.resolve(__dirname, '..');
 
 function parseArgs(argv) {
-  const out = { dir: path.join(ROOT, 'dist', 'VtuberMonitorLink'), port: 43198, mock: 43196, feed: 43195, headed: false, keep: false };
+  const out = { dir: path.join(ROOT, 'dist', 'VtuberMonitorLink'), port: 45198, mock: 45196, feed: 45195, headed: false, keep: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dir') out.dir = path.resolve(argv[++i]);

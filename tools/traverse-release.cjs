@@ -3,7 +3,7 @@
 // ASCII only, CommonJS. Starts the packaged app, exercises every HTTP route the
 // console exposes, checks the static/SPA layer, and verifies the error paths.
 //
-//   node tools/traverse-release.cjs [--dir dist/VtuberMonitorLink] [--port 43199]
+//   node tools/traverse-release.cjs [--dir dist/VtuberMonitorLink] [--port 45199]
 //                                   [--keep]      leave the instance running
 //                                   [--with-run]  also wait for the full run to settle
 //
@@ -22,7 +22,7 @@ const ROOT = path.resolve(__dirname, '..');
 // to know how to *start* a package, not what the package is called or where its binary sits.
 
 function parseArgs(argv) {
-  const out = { dir: path.join(ROOT, 'dist', 'VtuberMonitorLink'), port: 43199, keep: false, withRun: false };
+  const out = { dir: path.join(ROOT, 'dist', 'VtuberMonitorLink'), port: 45199, keep: false, withRun: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dir') out.dir = path.resolve(argv[++i]);

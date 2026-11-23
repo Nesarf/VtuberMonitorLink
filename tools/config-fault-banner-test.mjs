@@ -93,14 +93,16 @@ const ta = async (name, fn) => {
 process.stdout.write('\nconfig-fault banner: a damaged config is visible without reading the log\n\n');
 
 /**
- * The ports this file asks for, in a range nothing else in this repo uses (the UI walk takes 43195-43198).
+ * The ports this file asks for, in a range nothing else in this repo uses (the UI walk takes 45195-45198).
+ * 45xxx rather than the 43xxx everything else here uses on purpose: on this machine a local proxy reserves
+ * the whole 43xxx-44xxx band, and a bind there fails with EADDRINUSE while netstat shows nothing at all.
  *
  * Asked for, not reserved - see `readBoundPort`: the app may bind somewhere else entirely, and it is the
  * app's own line that this file believes. One fixed number per direction rather than `:0`, so the port stays
  * out of the ephemeral range, where the OS hands the same number to something else between probe and bind.
  */
-const PORT_FAULTY = 43211;
-const PORT_HEALTHY = 43212;
+const PORT_FAULTY = 45211;
+const PORT_HEALTHY = 45212;
 
 /**
  * `PLAYWRIGHT_BROWSERS_PATH` is set **before** the import, because Playwright reads it once at load: setting

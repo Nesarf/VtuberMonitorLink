@@ -8,7 +8,7 @@
 // Then it exercises: alert push, config export/import round-trip, intel flags,
 // search filters, scheduled-task execution + history, and the LLM assistant.
 //
-//   node tools/traverse-flows.cjs [--dir dist/VtuberMonitorLink] [--port 43179]
+//   node tools/traverse-flows.cjs [--dir dist/VtuberMonitorLink] [--port 45179]
 //
 // Exit code 0 = every check passed.
 
@@ -23,7 +23,7 @@ const { resolveLaunch, launchCandidates } = require('./launch-target.cjs');
 const ROOT = path.resolve(__dirname, '..');
 
 function parseArgs(argv) {
-  const out = { dir: path.join(ROOT, 'dist', 'VtuberMonitorLink'), port: 43179, mock: 43178, hook: 43177, feed: 43176 };
+  const out = { dir: path.join(ROOT, 'dist', 'VtuberMonitorLink'), port: 45179, mock: 45178, hook: 45177, feed: 45176 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dir') out.dir = path.resolve(argv[++i]);

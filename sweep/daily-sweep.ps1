@@ -13,8 +13,8 @@
 $ErrorActionPreference = 'Continue'
 
 $dsh      = 'D:\LetMeGo\.dsh-new\dsh.cmd'
-$baseDir  = 'E:\~Sayori~Sleeping~\vtuber-monitor'
-$dailyDir = Join-Path $baseDir 'daily'
+$baseDir  = 'D:\VtuberMonitorLink\sweep'
+$dailyDir = Join-Path $baseDir 'runs'
 $merchDir = Join-Path $baseDir 'merch'
 $bf       = Join-Path $baseDir 'tools\browser-fetch\browser-fetch.js'
 $date     = Get-Date -Format 'yyyy-MM-dd'

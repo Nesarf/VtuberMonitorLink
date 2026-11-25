@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $taskName   = 'DSH-Vtuber-Daily-Sweep'
-$scriptPath = 'E:\~Sayori~Sleeping~\vtuber-monitor\daily-sweep.ps1'
+$scriptPath = 'D:\VtuberMonitorLink\sweep\daily-sweep.ps1'
 $pwshExe    = 'C:\Program Files\PowerShell\7\pwsh.exe'
 
 if (-not (Test-Path $pwshExe)) { throw ('pwsh 7 未找到: ' + $pwshExe) }
@@ -16,7 +16,7 @@ $settings  = New-ScheduledTaskSettingsSet -StartWhenAvailable `
                 -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
 Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings `
-    -Description 'Weekly Tue 23:30 VTuber intel sweep (pwsh 7 + dsh headless) -> E:\~Sayori~Sleeping~\vtuber-monitor' -Force
+    -Description 'Weekly Tue 23:30 VTuber intel sweep (pwsh 7 + dsh headless) -> D:\VtuberMonitorLink\sweep' -Force
 
 $t  = Get-ScheduledTask -TaskName $taskName
 $ti = Get-ScheduledTaskInfo -TaskName $taskName

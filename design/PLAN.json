@@ -1,6 +1,104 @@
 {
   "title": "VtuberMonitorLink (VML): a local-web VTuber intelligence monitor - scrape, watch, merge and report, from one extract-and-run zip",
-  "sections": ["units", "plan"],
+  "sections": ["structure", "units", "status", "plan", "environment"],
+  "status": {
+    "phase": "release",
+    "version": "1.0.7",
+    "branch": "main",
+    "head": "1ecc385",
+    "commits": 254,
+    "measured": "Counted from the committed tree rather than estimated. The shape counts below are the same ones docs/PROJECT-MAP.md asserts in prose, and tools/project-map-test.mjs re-derives them from `git ls-files` on every run; the size figures come from library_project op=map, which skips node_modules, dist and .git.",
+    "size": {
+      "filesMapped": 525,
+      "filesIncludingSkippedTrees": 670,
+      "lines": 175447,
+      "importEdges": 526,
+      "externalSpecifiers": 70,
+      "externalByKind": "19 builtin, 22 header, 14 package, 9 python-module, 6 path-like - none missing"
+    },
+    "shape": {
+      "serverTopLevelModules": 50,
+      "routeModules": 45,
+      "webFiles": 38,
+      "toolsScripts": 73,
+      "toolsLibFiles": 7,
+      "toolsTestScripts": 45,
+      "npmTestScripts": 41,
+      "docs": 11,
+      "workerImplementations": 16,
+      "workerLanguages": 10,
+      "workerFiles": 123,
+        "sweepFiles": 24
+    },
+    "gates": {
+      "static": "node tools/english-logic.mjs, node tools/integrity-check.mjs, npm run sanitize-check, npm run sanitize:history, npm run brand",
+      "fast": "npm run verify:fast - 53 chained steps",
+      "release": "npm run verify - verify:fast, then tools/verify-release.cjs",
+      "product": "traverse-release 86, traverse-flows 40, traverse-ui 242 - local only: ci.yml node --check's the three scripts but never drives them, and release.yml runs npm run verify",
+      "ci": "fast on Node 22 and Node 24 plus a check job; workers.yml adds the worker conformance legs"
+    },
+    "defects": {
+      "open": 0,
+      "ledger": "docs/BUGS.md",
+      "readAs": "No known open defect. Every closed row keeps its reproduction and the evidence that closed it, so the zero is a claim about what has been looked for, not a claim that nothing is wrong."
+    },
+    "carriedButNotADefect": [
+      "The .broken-<config> retention is a count (BROKEN_CONFIG_KEEP) rather than an age, and it prunes after the copy that replaces it succeeds. That is the implemented design, not deferred work.",
+      "One node process reached roughly 40 GB and left four Resource-Exhaustion events. It has not been identified. The watcher was fixed - it had been reading a property that does not exist and therefore never measured anything - so this waits for a reproduction rather than for a task."
+    ]
+  },
+  "structure": {
+    "convention": "The top half of the table is source, and an edit belongs there. The bottom half is regenerated, collected or cached: a change in it is a symptom of a run, not a fix. Every key below is a directory that must exist - library_project reports a missing entry rather than assuming one, and docs/PROJECT-MAP.md walks the same split in prose.",
+    "entries": {
+      "server": "The application: src/ is the whole runtime, scripts/ is the sanitize suite (sanitize-check, sanitize-history, sanitize-rules, smoke).",
+      "server/src": "Every module with one subject. server.js is the composition root - it builds the Express app, wires configuration and calls one registrar per route group, and registers no /api route of its own.",
+      "server/src/routes": "45 registrars, each register<Group>Routes(app, ctx). The extras a group needs are named on both the signature and the call site. docs/SERVER-ROUTES.md is the index; tools/route-split.cjs is the extraction tool.",
+      "server/scripts": "The sanitize suite and the smoke test: what must not reach a published file, checked against the working tree and against history.",
+      "web": "The React front end and its vite build. dist/ underneath it is a build product.",
+      "web/src": "pages/ mirrors the tabs, api.js is the only place a request is built, i18n.jsx plus locales/ carry the translations.",
+      "web/src/pages": "One file per tab, named after the tab.",
+      "web/src/locales": "29 locales. glossary.json pins proper nouns only; overlays.js is hand-written and machine.json is generated; a hand layer always wins.",
+      "workers": "The multilingual worker layer: 13 language directories holding 16 implementations across 10 languages, plus registry.json and spec/. registry.json is the source of truth for what exists, how it builds and how it launches.",
+      "workers/spec": "The shared cases, the expected output, and the tables every implementation reads, so several languages solve one pure problem and a disagreement is visible rather than inferred.",
+      "tools": "Every gate, traversal and build script. A script here is a boundary condition rather than advice: route-split.cjs and integrity-check.mjs carry rules learned from real bugs.",
+      "tools/lib": "Shared helpers for those scripts - the ready-wait, the mutant resolver, the CJK text reader, the locale chain.",
+      "docs": "The written record: DESIGN.md for why, BUGS.md for every defect, RELEASE.md for the version chain, ENGLISH-LOGIC.md for the writing rules and their guards.",
+      "launcher": "How the shipped zip starts: launch.cmd, launch.sh, launch.cjs. The package carries its own runtime, so there is no installer and no SEA binary.",
+      "design": "This map. Read by library_project op=plan; the goals below are its units and plan sections.",
+      "sweep": "The earlier, non-Node pipeline: a pwsh script drives a headless agent to read a fixed source list and write one dated markdown report per run. It predates the app and is kept because its source notes and its browser tool are still the reference for which platforms are reachable from this network and which are walled.",
+      "sweep/research": "Nine documents written before any code: the history, the agencies, the global expansion, the indies, the situation, the watchlist, the monitoring log. Chinese, and the one part of this repository that is prose rather than engineering.",
+      "sweep/runs": "The reports the pipeline produced, kept as evidence of what it actually did. A new run appends here; the directories are dated by day.js's rule only when the Node app writes them.",
+      "sweep/tools/browser-fetch": "The Playwright driver the pipeline uses for pages that need a real browser: X and pixiv behind a saved session, and the pages that answer a bot check no matter what.",
+      ".github/workflows": "ci.yml (the fast gate on two Node legs), release.yml (npm run verify), workers.yml (the conformance legs).",
+      "feeds": "Runtime data, not source: per-run _items.json plus archive.db. The directory name is the calendar day, taken from day.js and nowhere else.",
+      "logs": "Runtime data: the server log a support question is answered from.",
+      "reports": "Runtime data: the dated reports a run produces.",
+      "thumbs": "Runtime data: the thumbnail cache.",
+      "vdb": "Runtime data: the roster fetched from VDB, and the index built over it.",
+      "advice": "Runtime data: the advice output.",
+      "watch": "Runtime data: watch baselines and digests, so 'it changed' can become 'what changed'.",
+      "dist": "Build product: the packaged zip and the extracted tree it was made from.",
+      "build": "Build product: the intermediate build, including the SEA blob and the exe when that path is exercised."
+    }
+  },
+  "environment": {
+    "convention": "The world outside the repository: what has to be installed, what the workstation this map was written on happens to have, and which worker that decides. No absolute machine path appears here on purpose - the release sanitizer rejects a hard-coded drive path anywhere in the tree, and a path that names one workstation expires the moment the tree is cloned somewhere else. A language whose interpreter is missing is reported as [skip], never as a pass.",
+    "runtime": {
+      "floor": "Node >=22.19.0, declared in both package.json files and exercised by the Node 22 CI leg.",
+      "measured": "v24.20.0 with npm 12.2.2 on the workstation this map was written on.",
+      "whyThatFloor": "It is the higher of two real requirements: node:sqlite, which the archive mirror and the SQL search worker are built on, and undici 8's own engines declaration."
+    },
+    "toolchains": {
+      "onPathHere": "node, python, java, dotnet, gcc and g++, perl, pwsh 7.",
+      "partlyHere": "java is a runtime only - javac is not on PATH - so the Java workers are launched from their built jars rather than compiled on this machine. Their build step is what CI runs.",
+      "absentHere": "go and Rscript. go-text, go-fetch and r-text report [skip] here and are built and diffed on the CI legs instead; workers/registry.local.json is the machine-local overlay for an interpreter that is installed somewhere unusual.",
+      "notNeeded": "sqlite3 as a command: the SQL implementation of search.query runs through node:sqlite, which ships with Node.",
+      "gccIsStrawberry": "The C++ toolchain on this machine arrives with Strawberry Perl. That is an accident of this workstation rather than a requirement - the cpp worker is C++17 with no third-party libraries and builds with any conforming compiler."
+    },
+    "browser": "The renderer is Playwright's own Firefox, downloaded on demand rather than taken from the system. No firefox executable is on PATH and the cache directory may be absent on a fresh clone, in which case the first traversal fetches it.",
+    "network": "On a restricted workstation npm and git may need a local proxy. The application must never depend on one: egress is chosen in server/src/net.js with server/src/socks.js underneath it, and a proxy is configuration rather than an assumption.",
+    "borrowed": "Three kinds of borrowed thing, each with its own failure mode. The runtime (node:sqlite, fetch, the test runner) comes from Node, so the floor above is a real dependency. The renderer comes from Playwright. The worker layer borrows nothing but each language's standard library - every implementation in workers/registry.json is dependency-free on purpose, because a worker that needs a package manager is a worker that stops being comparable."
+  },
   "goals": [
     {
       "id": "root",
@@ -164,6 +262,22 @@
       "verifiedBy": [
         "tools/verify-release.cjs",
         "tools/verify-release-copy.mjs"
+      ]
+    },
+    {
+      "id": "sweep-pipeline",
+      "title": "The earlier sweep pipeline: a scheduled headless agent run that writes one dated report per run",
+      "scope": "capability",
+      "status": "active",
+      "parent": "root",
+      "after": [],
+      "source": "sweep/README.md",
+      "notes": "Neither built by npm nor shipped in the zip: it runs on Windows Task Scheduler and needs pwsh 7 plus a headless agent to drive. It is kept for two things the Node app does not have - the source notes in research/, which record which platforms answer and which are walled from this network, and the browser tool, which is the only place a saved login session is used.",
+      "touches": [
+        "sweep"
+      ],
+      "verifiedBy": [
+        "sweep/tools/browser-fetch/browser-fetch.js"
       ]
     }
   ]

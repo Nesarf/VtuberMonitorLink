@@ -9,6 +9,12 @@ dist/
 # writes it into the repository root one day, and `git add -A` commits it (it really happened with
 # advice/ and with mock-vision-port.txt).
 config.json
+# The sweep pipeline under sweep/ writes its scraped snapshots beside itself. The bare `feeds/` rule
+# below already matches it at any depth, but the scratch directory its browser tool leaves behind was
+# never named anywhere - it is listed here so a future run cannot turn 200 MB of CDP dumps into a commit.
+sweep/feeds/
+sweep/_kv-scrape/
+sweep/tools/browser-fetch/_kv-scrape/
 # The previous good copy the config writes beside itself (`config.json.bak`) and the damaged copies it preserves
 # (`config.json.broken-<stamp>`). `config.json` was listed and these were not - the same near-miss this block
 # already records twice: the backup holds the same API key as the file it protects, so one `git add -A` would

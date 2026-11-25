@@ -19,6 +19,7 @@ own** - every one of them lives in `server/src/routes/`.
 | `tools/` | Every gate, traversal and build script; `lib/` holds shared helpers |
 | `docs/` | The written record (see below) |
 | `launcher/` | How the shipped zip starts: `launch.cmd`, `launch.sh`, `launch.cjs` |
+| `sweep/` | The earlier, non-Node pipeline: a pwsh script drives a headless agent over a fixed source list and writes one dated report per run. `research/` holds the nine documents written before any code, `runs/` the reports it produced, `sweep/tools/browser-fetch/` the Playwright driver for pages behind a session or a bot check |
 | `feeds/` | **Runtime data**, not source: per-run `_items.json` plus `archive.db` (sqlite) |
 | `logs/`, `reports/`, `thumbs/`, `vdb/`, `advice/`, `watch/` | Runtime data, produced by running the app |
 | `dist/`, `build/`, `pw-browsers/` | **Build products**: the package, the intermediate build, and the Playwright engine cache (~1 GB) |
@@ -102,6 +103,26 @@ than trusted**. `workers/spec/` holds the cases and the expected output; `docs/W
 specification. The point of the layer is differential verification: several languages solving one pure
 problem, so a disagreement is visible rather than inferred.
 
+## The sweep pipeline
+
+`sweep/` is the pipeline that came first, before the Node app existed. A Windows scheduled task runs
+`daily-sweep.ps1` on a weekly trigger; the script prefetches a fixed source list, hands a prompt to a
+**headless agent**, and writes the answer to one dated file under `runs/`. It shares the goal with the
+app and none of the code: no npm dependency, no Express, no sqlite, and nothing in this directory
+ships in the release zip.
+
+It is kept for the two things it has that the app does not. `research/` holds nine documents written
+before any code - the history, the agencies, the expansion, the indies, the situation, the watchlist,
+the monitoring log - and together they record *which* platforms answer from this network and which are
+walled, a question the app only ever asks about the sources somebody configured.
+`sweep/tools/browser-fetch/` is the only place in this repository that drives a page with a **saved login
+session**; the app's own renderer deliberately does not.
+
+`npm run verify:fast` does not cover this directory, and that is the honest arrangement rather than a
+gap: its correctness is "the report says something true about this week", which no suite here can
+judge. What is checked is narrower, and stated as narrower - the browser tool parses, and
+`sanitize-check` finds no private name or machine path anywhere under `sweep/`.
+
 ## Documents
 
 `DESIGN.md` (why the parts are shaped this way), `SERVER-ROUTES.md` (the route index), `WORKERS.md` (the
@@ -116,7 +137,7 @@ edit can reach, run those, and leave the full sweep to CI.
 
 | Layer | Command | What it proves |
 | --- | --- | --- |
-| Static gates | `npm run english-logic`, `node tools/integrity-check.mjs`, `npm run sanitize` | writing rules, structural invariants, no secrets |
+| Static gates | `node tools/english-logic.mjs`, `node tools/integrity-check.mjs`, `npm run sanitize-check`, `npm run sanitize:history`, `npm run brand` | writing rules, structural invariants, no secrets |
 | Unit suites | `npm run test:<name>` (about 40 of them) | one subject each, each with controls that must be able to fail |
 | Fast gate | `npm run verify:fast` (~51 steps) | all of the above in order; CI runs it on Node 22 and 24 |
 | Product | `node tools/traverse-release.cjs` (86), `node tools/traverse-flows.cjs` (40), `node tools/traverse-ui.cjs` (242) | the packaged app really starts and really works - **CI does not run these** |

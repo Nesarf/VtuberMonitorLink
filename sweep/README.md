@@ -1,83 +1,140 @@
-# 全球 Vtuber 情报库（Vtuber Intel Base）
+# VTuber intel base
 
-> 建立者：见 `LICENSE` 的 contributors 一栏
-> 建立时间：2026-09-07
-> 用途：sensei 的全球 Vtuber 动向情报底子 + 持续监测入口，用于在局势动荡时第一时间向 sensei 预警，供其 Vtuber 朋友尽早应对。
-
----
-
-## 一句话现状（截至 2026-09-07）
-
-**2026 年全球 Vtuber 圈的主旋律是「收缩 / 洗牌」**：Cover（hololive 母公司）是财务面最紧张的大箱——HoloEarth 停服认列约 32 亿日元损失、FY2026 净利 -45.7%、男团 Holostars 砍半毕业、女团单点毕业（天音彼方、紫咲シオン）；ANYCOLOR（にじさんじ母公司）营收仍高增（+35.7%）但前瞻有减益隐忧；VShojo 已于 2025-07 因善款挪用丑闻倒闭；东南亚中小事务所（ASPIRA、MAHA5 ID）停运。目前是**预警级别**，尚未演变为头部女团的批量性收缩或大箱倒闭。
+> Established: 2026-09-07
+> Attribution: see the contributors line in `LICENSE`
+> Purpose: a standing base of what the global VTuber scene is doing, plus the entry point that keeps
+> watching it, so a downturn reaches the operator early enough that the VTubers he knows can act on it.
 
 ---
 
-## 目录结构
+## The scene as of 2026-09-07
 
-| 文件 | 内容 |
+**The 2026 story is contraction and reshuffle.** Cover (hololive's parent) is the most financially
+stretched of the large agencies: it booked roughly 3.2 billion yen of loss on shutting HoloEarth down,
+FY2026 net profit fell 45.7%, the male branch Holostars was cut in half by graduations, and the female
+branch lost individual talents (Amane Kanata, Murasaki Shion). ANYCOLOR (Nijisanji's parent) is still
+growing revenue fast at +35.7% but carries a forward-looking margin concern. VShojo closed in 2025-07
+after a donation-misappropriation scandal. Smaller South-East Asian agencies (ASPIRA, MAHA5 ID) stopped
+operating. This reads as a **warning level**, short of the batch contraction or agency collapse that
+would make it an emergency.
+
+---
+
+## Contents
+
+| File | What it holds |
 | --- | --- |
-| `01-history-origins.md` | Vtuber 起源与早期史（2016–2017） |
-| `02-agencies.md` | 全球主要大箱档案（hololive / にじさんじ / VShojo / 774 / VSPO / Brave 等） |
-| `03-global-expansion.md` | 全球扩张史（2020–2026：EN / ID / CN / 韩等） |
-| `04-indies.md` | 重要个人势档案 + 真个人势/已企业化甄别 |
-| `05-situation.md` | 当前全球局势快照（滚动更新） |
-| `06-watchlist.md` | 监控来源清单 + 「动荡」触发定义 + 监控节奏 |
-| `07-monitoring-log.md` | 逐次扫描日志（时间线，持续追加） |
+| `01-history-origins.md` | Origins and early history, 2016-2017 |
+| `02-agencies.md` | Profiles of the major agencies (hololive, Nijisanji, VShojo, 774, VSPO, Brave and others) |
+| `03-global-expansion.md` | The expansion story, 2020-2026: EN, ID, CN, KR |
+| `04-indies.md` | Profiles of the independents, and how to tell a real independent from a talent who is already corporate |
+| `05-situation.md` | A snapshot of the current situation, rolled forward |
+| `06-watchlist.md` | The source list, the definition of "unrest", and the cadence |
+| `07-monitoring-log.md` | The scan-by-scan log, append-only |
+
+The nine documents under `research/` are the source material and keep the language they were written
+in. They are the record of what was known at the time, so they are not translated and not rewritten.
 
 ---
 
-## 监测协议（我怎么帮你盯）
+## Monitoring protocol
 
-**节奏**（受「会话回合」驱动，非 24/7 常驻——见下方「边界说明」）：
-- **每次扫描**：检索官方公告（hololive/COVER/ANYCOLOR/VShojo）+ Reddit r/VirtualYoutubers + 主流媒体（ANN、Kai-You、4Gamers、KAORI）+ Wiki RecentChanges，重点捕捉「动荡」信号。
-- **触发即升级**：命中以下任一 → 立即核验一手来源 → 追加进 `07-monitoring-log.md` 并标【高】→ 汇报 sensei。
+**Cadence** is turn-driven rather than 24/7 - see the boundary note at the end.
 
-**「动荡」触发定义（详见 `06-watchlist.md`）**：
-1. 批量毕业/终止契约（同箱 48h≥2 人 或 30 天≥3 人）
-2. 单一终止契约/解约（非正常毕业措辞）
-3. 事务所结构变动（合并/收购/退市/事业部解散/箱整体解散）
-4. 重大丑闻（法律诉讼、资金挪用、歧视骚扰等，媒体+社区+官方三者命中其二）
-5. 平台政策变化（YouTube/Twitch/bilibili 对 VTuber 有实质影响）
-6. 破纪录/里程碑
-7. 人事健康与意外（讣告等——敏感，仅记录官方/家属口径）
+- **Each scan** reads official announcements (hololive, COVER, ANYCOLOR, VShojo), Reddit
+  r/VirtualYoutubers, the trade press (ANN, Kai-You, 4Gamers, KAORI) and wiki recent-changes feeds,
+  looking specifically for the unrest signals below.
+- **A signal escalates immediately**: verify against a first-party source, append to
+  `07-monitoring-log.md` marked high, and report.
 
----
+**What counts as unrest** (the full definition is in `06-watchlist.md`):
 
-## 给 sensei 的实操建议（可转告 Vtuber 朋友）
-
-当前「收缩期」下，按风险从高到低：
-1. **男团 / 中小箱 / 依赖事务所分成者**——风险最高，紧盯所在事务所财务与成员异动。
-2. **hololive 女团 / にじさんじ 主力**——目前单点正常毕业 + 公司减益，属预警级；关注是否被纳入「瘦身」范围、分成是否收紧。
-3. **个人势（真·独立）**——反而相对抗风险（不依赖事务所），但需留意平台政策与打赏/订阅变现变化。
+1. Batch graduations or terminations - two in the same agency within 48 hours, or three within 30 days
+2. A single termination or contract dissolution worded as something other than a normal graduation
+3. Structural change at an agency - merger, acquisition, delisting, division closure, agency-wide shutdown
+4. A serious scandal - litigation, misappropriated funds, harassment - with two of the three of press,
+   community and official statement agreeing
+5. A platform policy change with real effect on VTubers (YouTube, Twitch, bilibili)
+6. A record or a milestone
+7. Health and accidents, including obituaries - recorded only from official or family statements
 
 ---
 
-## 定时自动化（每周二 23:30）
+## What the operator can pass on
 
-已搭建「定时自动搜集」机制，链路为：
+Under the current contraction, ordered by exposure:
 
-**Windows 计划任务 → `daily-sweep.ps1` → `dsh --profile headless`（一次性智能体）→ 写入 `daily\YYYY-MM-DD.md`**
+1. **Male branches, small agencies, and anyone whose income runs through an agency split** carry the
+   most risk. Watch the agency's finances and its roster changes.
+2. **hololive's female branch and Nijisanji's main roster** are at warning level: ordinary individual
+   graduations plus a company-wide margin squeeze. The question is whether they land inside a
+   cost-cutting scope, and whether the split tightens.
+3. **Real independents** are relatively insulated because no agency sits between them and their
+   audience, but platform policy and the shape of donation and subscription income still reach them.
 
-- 计划任务 `DSH-Vtuber-Daily-Sweep`：**每周二 23:30** 执行（任务名里的 Daily 是历史遗留，实际为每周）。跑 **pwsh 7**（`C:\Program Files\PowerShell\7\pwsh.exe`）<!-- sanitize-allow: PowerShell 7's standard install path, the same on every Windows box -->，条件「用户已登录时运行」，并带 `StartWhenAvailable`（错过则开机补跑）、失败重试 2 次、限时 2 小时。
-- `daily-sweep.ps1`：扫描脚本。日志用 `StreamWriter + AutoFlush` 流式落盘（中途被掐断也留半截），每条运行记 `START` / `END exit=N`。
-- `register-task.cmd`：计划任务注册入口。**需右键「以管理员身份运行」一次**（注册计划任务需要管理员权限，DSH 以非提权运行无法自行注册）。
-- **预抓取环节**（跑智能体前先抓 web_fetch 覆盖不到的源，落 `feeds\YYYY-MM-DD\`，供智能体读取）：
-  - **Reddit**：走 `.rss`（`.json` 被 403、浏览器被 Reddit 安防拦）；限流按 IP（约 1 请求/30s），策略为**每条间隔 35s 主动避让** + 失败补 1 次、整段 6 分钟兜底（实测 4/4 命中，try 1/1/1/2）
-  - **Fandom**：走 MediaWiki API（`Special:RecentChanges` 被 Cloudflare 拦，API 直通）
-  - **Twitch**：`browser-fetch.js` 渲染 `twitch.tv/directory/all/tags/vtuber`（SPA，必须浏览器；优先登录态）
-- 产出：`daily\YYYY-MM-DD.md`（情报日报，多平台来源，区分已确认/传闻，附来源 URL）。
-- 每 14 天自动追加一次：`merch\YYYY-MM-DD.md`（Fanbox / Ci-en / Booth / DLsite 等资源/抖内/通贩平台动态），由 `merch\_last-merch-sweep.txt` 记录上次扫描日期。
-- 来源纪律：不限于萌娘百科/贴吧/bilibili，须覆盖 Twitter/X、Fandom、Reddit、YouTube、Twitch 及 ANN/Kai-You/4Gamers/KAORI 等新闻站。
-- **实测（2026-09-11 05:10–05:18）**：预抓取 2 分 25 秒 + 智能体扫描 4 分 44 秒 ≈ **总 7 分钟**（早期无预抓的版本要 12 分钟）。预抓 6/6 成功（Reddit 四条靠重试兜住，try 1/2/3/3）；日报实际引用了 Reddit/Twitch/Fandom 内容（关键词命中 33/19/13 次），不再出现「Reddit/Fandom 不可达」声明。
-- 备用代理（猫猫云）——**已获 sensei 授权：遇到必须用特定地区节点才能抓取时，可自主调用**。操作手册：
-  - 内核：**mihomo（Clash.Meta）**，进程 `mihomo-windows-386`。HTTP 代理 **`http://127.0.0.1:10090`**（系统代理已指向它）。
-  - 控制 API：**`http://127.0.0.1:9790`**——`GET /proxies` 列节点、`PUT /proxies/{组}` 切节点、`GET /rules` 看分流。主分流组名是「猫猫云」（URL 编码 `%E7%8C%AB%E7%8C%AB%E4%BA%91`），最终规则 `Match → 猫猫云`。
-  - 切节点示例：用 HttpClient + UTF-8 StringContent `PUT /proxies/%E7%8C%AB%E7%8C%AB%E4%BA%91`，body `{"name":"<节点名>"}`（勿用 PS 5.1 的 Invoke-RestMethod，其 JSON 会按 Latin-1 解码导致中文/emoji 乱码）。
-  - 节点现状（2026-09-07 全量 102 节点实测）：**未发现挂羊头节点**，日本/香港/美国/新加坡/台湾等出口均与标称一致；默认节点 `1.0x 日本 JP-13` = 东京（216.195.201.134，Eons Data Communications）。PH 节点失联。
-  - 用途边界：代理只对我手动 `Invoke-WebRequest -Proxy http://127.0.0.1:10090` 抓具体页面有效；`web_search`（DeepSeek 服务端）与 dsh `web_fetch`（undici 不读代理）不走本地代理。
-- 浏览器渲染工具 `tools\browser-fetch\`（Opera 无头，playwright-core 驱动）：补 `web_fetch` 不渲染 JS 的短板。用法 `node browser-fetch.js <url> [--persist] [--proxy ...] [--mode text|html] [--out ...] [--hard ms]`。v3 修复了「SPA 页面导致 node 永不退出」的 bug（补关 browser + 硬性看门狗，默认 90s）。已登录态：X / Twitch / pixiv / fandom / nico百科。已知限制：dic.pixiv.net 与 Fandom 的 `Special:` 页有 Cloudflare 机器人验证；Reddit 浏览器被网络安防拦（改走 `.rss`）。
+---
 
-## 边界说明（诚实声明）
+## The scheduled run (Tuesdays 23:30)
 
-- 我是**回合驱动**的：每次「唤醒」（sensei 发消息，或自动续跑回合）才执行一次扫描；我不含内部定时器。**每周二 23:30 的定时触发，由上面的 Windows 计划任务完成**（需先以管理员身份运行一次 `register-task.cmd` 完成注册）。
-- 本库所有内容来自公开网络检索，重大事件请以官方一手公告为准；二手媒体（尤其 CBR 等标题党风险高）已尽量回溯一手来源。
+**Windows Task Scheduler -> `daily-sweep.ps1` -> a headless agent -> one dated report.**
+
+- The task is `DSH-Vtuber-Daily-Sweep`, **Tuesdays at 23:30** (the "Daily" in the name is historical;
+  the trigger is weekly). It runs pwsh 7 (`C:\Program Files\PowerShell\7\pwsh.exe`)<!-- sanitize-allow: PowerShell 7's standard install path, the same on every Windows box -->, only
+  when the user is logged on, with `StartWhenAvailable` so a missed run catches up after boot, two
+  retries on failure, and a two-hour limit.
+- `daily-sweep.ps1` is the scan. It writes its log through `StreamWriter` with `AutoFlush` so a run
+  that is killed mid-flight still leaves a partial record, and every run writes `START` and
+  `END exit=N`.
+- `register-task.cmd` is the registration entry point. It has to be run **once, elevated**: creating a
+  scheduled task needs administrator rights, and a non-elevated process cannot register one for itself.
+- **The prefetch stage** runs before the agent and covers the sources a plain fetch cannot reach,
+  writing into `feeds/<date>/` for the agent to read:
+  - **Reddit** through `.rss` - `.json` answers 403 and the browser is stopped by Reddit's own
+    defences. The limit is per IP at roughly one request per 30 seconds, so the script waits 35
+    seconds between feeds, retries each feed once, and gives the whole stage a six-minute ceiling.
+  - **Fandom** through the MediaWiki API; `Special:RecentChanges` sits behind Cloudflare, the API
+    does not.
+  - **Twitch** by rendering `twitch.tv/directory/all/tags/vtuber` with the browser tool, because the
+    directory is a single-page app; a saved session is preferred.
+- Output lands in `runs/` as one dated report per run: multi-platform, with confirmed facts separated
+  from rumour and every claim carrying its source URL.
+- Every 14 days an extra report covers the paid and commerce platforms (Fanbox, Ci-en, Booth, DLsite).
+  `_last-merch-sweep.txt` remembers the date of the last one.
+- Source discipline: Moegirlpedia, Tieba and bilibili alone are not enough. The sweep is expected to
+  cover X, Fandom, Reddit, YouTube, Twitch and the trade press.
+- **Measured 2026-09-11, 05:10-05:18**: prefetch 2 m 25 s plus the agent's scan 4 m 44 s, about seven
+  minutes in total; the earlier version without prefetch took twelve. Prefetch succeeded 6 of 6, with
+  the four Reddit feeds landing on retries. The report that came out quoted Reddit, Twitch and Fandom
+  material, so the old "Reddit and Fandom unreachable" line is gone.
+- **The proxy is available for the cases that need a particular region.** The rule the operator set is
+  that a source which only answers from one region may be reached through it:
+  - The core is mihomo (Clash.Meta), process `mihomo-windows-386`. Its HTTP proxy listens on
+    `http://127.0.0.1:10090`, which the system proxy points at. It is not running all the time; check
+    before relying on it.
+  - The control API is `http://127.0.0.1:9790`: `GET /proxies` lists nodes, `PUT /proxies/<group>`
+    selects one, `GET /rules` shows the routing. The main group name and the final rule both exist;
+    the group name is non-ASCII, so percent-encode it.
+  - To switch a node, send the JSON body `{"name":"<node>"}` as UTF-8. Windows PowerShell 5.1's
+    `Invoke-RestMethod` decodes JSON as Latin-1 and corrupts any non-ASCII name, so it is the wrong
+    tool for this call.
+  - Node survey, 2026-09-07, all 102 nodes: no node misrepresented its exit location. Japan, Hong
+    Kong, the United States, Singapore and Taiwan all matched their labels; the default node resolved
+    to Tokyo. The Philippines node was down.
+  - What the proxy does not cover: `web_search` runs on the model provider's side, and the agent's own
+    fetch layer does not read the system proxy. Only an explicit `-Proxy` on a direct request uses it.
+- `tools/browser-fetch/` renders pages a plain fetch cannot: Opera headless, driven by
+  `playwright-core`. Invocation is `node browser-fetch.js <url> [--persist] [--proxy ...]
+  [--mode text|html] [--out ...] [--hard ms]`. v3 fixed a bug where a single-page app left node
+  running forever, by closing the browser and arming a hard watchdog, 90 seconds by default. Saved
+  sessions exist for X, Twitch, pixiv, Fandom and Niconico. Known limits: `dic.pixiv.net` and Fandom's
+  `Special:` pages answer a Cloudflare bot check, and Reddit blocks the browser outright, which is why
+  it goes through `.rss`.
+
+## Boundaries
+
+- A scan happens when this directory is driven: there is no timer inside it. The Tuesday 23:30 trigger
+  belongs to the Windows scheduled task described above, and that task has to be registered once with
+  `register-task.cmd` from an elevated prompt.
+- Everything here comes from public sources. For anything that matters, a first-party announcement
+  outranks this record; where a secondary outlet was the origin, the first-party source has been
+  traced back wherever it could be.

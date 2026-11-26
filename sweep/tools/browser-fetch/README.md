@@ -1,31 +1,40 @@
-# browser-fetch（Opera 无头渲染）
+# browser-fetch (Opera headless rendering)
 
-用 Opera（Chromium 内核）无头渲染网页并输出正文，补 dsh `web_fetch` 不渲染 JS 的短板。
+Renders a page in Opera, which is Chromium underneath, and prints the text. It exists to cover the one
+thing a plain fetch does not do: run the JavaScript.
 
-## 用法
+## Use
 
 ```
 node browser-fetch.js <url> [--persist] [--proxy http://127.0.0.1:10090] [--mode text|html] [--wait ms] [--out file] [--headed]
 ```
 
-- 默认输出渲染后的 `body.innerText`；`--mode html` 输出完整 HTML；`--out` 写文件（UTF-8）。
-- `--persist` 复用 Opera 真实配置（含登录态 cookie），用于需登录的站。
-- `--proxy` 可走猫猫云（127.0.0.1:10090）抓特定地区内容。
-- 默认 headless，`--headed` 开窗口调试。
+- The default output is the rendered `body.innerText`; `--mode html` gives the full HTML, and `--out`
+  writes it to a file as UTF-8.
+- `--persist` reuses the real Opera profile, including its session cookies, for sites that need one.
+- `--proxy` sends the request through the local proxy when a source only answers from one region.
+- Headless by default; `--headed` opens a window for debugging.
 
-## 登录态（--persist）可用范围
+## Sites a saved session works on (--persist)
 
-- 可用：**X（twitter/x.com）**：已登录（账号以本机保存的会话为准），可抓推文正文。
-- 可用：**pixiv 主站（www.pixiv.net）**：已登录，可抓插画/标签页。
-- 不可用：**dic.pixiv.net（pixiv 百科）**：Cloudflare「安全验证」墙，无头模式被拦（即使登录态也进不去）。
+- Works: **X (twitter/x.com)**. Signed in - which account is whichever session the machine holds - and
+  post text comes back.
+- Works: **the pixiv main site (www.pixiv.net)**. Signed in; illustrations and tag pages come back.
+- Does not work: **dic.pixiv.net**, the pixiv encyclopaedia. Cloudflare's verification wall stops the
+  headless browser, and a session does not get past it either.
 
-## 依赖
+## Dependencies
 
-- `playwright-core`（已装 1.63.0），驱动 Opera：`C:\Users\Administrator\AppData\Local\Programs\Opera\opera.exe` <!-- sanitize-allow: Opera's default per-user install location -->
-- 装依赖时 npm cache 指向 `E:\DaShaoHuo\cache\npm`（disk-guard 规则，勿写 C 盘）。 <!-- sanitize-allow: the machine's cache drive, named because the rule here is "never write C:" -->
+- `playwright-core`, pinned at 1.63.0, driving Opera at
+  `C:\Users\Administrator\AppData\Local\Programs\Opera\opera.exe` <!-- sanitize-allow: Opera's default per-user install location -->
+- Installing the dependency needs the npm cache pointed away from the system drive, per the machine's
+  disk rule. <!-- sanitize-allow: the rule being quoted here is "never write C:", which is why the path is named -->
 
-## 已知限制
+## Known limits
 
-- 无 `--persist` 时是全新会话，x.com 会显示登录墙；加 `--persist` 后可用已登录状态抓正文。
-- 部分站点（dic.pixiv.net、部分 wiki）有 Cloudflare 机器人验证，无头模式会被拦，属已知限制。
-- 普通 JS 页面（新闻站、YouTube、umamusume.jp、pixiv 主站等）正常（实测 umamusume 新闻页渲染出 17K+ 字符正文）。
+- Without `--persist` the browser is a fresh profile, so x.com answers a login wall. With it, the saved
+  session is used and post text comes back.
+- Some sites - `dic.pixiv.net` and parts of Fandom's wiki - answer a Cloudflare bot check, and the
+  headless browser is stopped by it. That is a known limitation rather than a defect.
+- Ordinary JavaScript pages render fine: news sites, YouTube, umamusume.jp, the pixiv main site. The
+  umamusume news page was measured at 17K characters of body text.

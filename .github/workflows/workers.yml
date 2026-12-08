@@ -144,6 +144,13 @@ jobs:
     name: workers (macos-latest)
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: macos-latest
+    # A bound where there was none. Every macOS run that passed did so in 39-89 s; the two that went
+    # red on 2026-12-01 and 2026-12-07 both stopped at exactly 15m01s and reported `cancelled`, with
+    # nothing in any step failing and no annotation saying why - see BUGS #110, which this is the
+    # second failure shape of. Without a bound the platform decides how long a stuck run occupies a
+    # slot it is short of; with one, the run ends in five minutes and says `timeout` instead of
+    # leaving a cancelled job that reads like a product failure.
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 

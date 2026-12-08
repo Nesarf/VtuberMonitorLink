@@ -15,6 +15,10 @@ config.json
 sweep/feeds/
 sweep/_kv-scrape/
 sweep/tools/browser-fetch/_kv-scrape/
+# The date of the last commerce sweep, written by the script so the 14-day cadence survives a reboot.
+# It is one line of state, rebuilt by the next run, and it would conflict on every machine that ran
+# the pipeline on a different day.
+sweep/merch/_last-merch-sweep.txt
 # The previous good copy the config writes beside itself (`config.json.bak`) and the damaged copies it preserves
 # (`config.json.broken-<stamp>`). `config.json` was listed and these were not - the same near-miss this block
 # already records twice: the backup holds the same API key as the file it protects, so one `git add -A` would
